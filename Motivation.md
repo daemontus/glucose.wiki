@@ -1,4 +1,4 @@
-This page describes the problems that Glucose is trying to solve and how are it relates to other libraries out there.
+This page describes the problems that Glucose is trying to solve and how it relates to other similar libraries out there.
 
 Historically, Android Fragments have been through a lot and the end result isn't exactly pretty to look at. Most of it is nicely described in the famous [Advocating Agains Android Fragments](https://medium.com/square-corner-blog/advocating-against-android-fragments-81fd0b462c97#.vqial3uth), but sadly, that isn't everything.
 
