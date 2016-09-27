@@ -1,4 +1,4 @@
-This page describes the problems that Glucose is trying to solve and how are these solved (or not) by other libraries.
+This page describes the problems that Glucose is trying to solve and how are it relates to other libraries out there.
 
 Historically, Android Fragments have been through a lot and the end result isn't exactly pretty to look at. Most of it is nicely described in the famous [Advocating Agains Android Fragments](https://medium.com/square-corner-blog/advocating-against-android-fragments-81fd0b462c97#.vqial3uth), but sadly, that isn't everything.
 
@@ -20,7 +20,7 @@ We need a full lifecycle, state and configuration handling to implement quality 
 
 ### Fragment transactions are too restrictive and vague at the same time
 
-With material design, Google set the bar for beautiful and functional apps. However, the current fragment transactions are so constrained that most of the time you are just going to do a fade animation and be done with it. Of course, it isn't impossible to implement a more refined animations, but you have to be prepared for a fight. 
+With material design, Google set the bar for beautiful and functional animations. However, the current fragment transactions are so constrained that most of the time you are just going to do a fade animation and be done with it. Of course, it isn't impossible to implement a more refined animations, but you have to be prepared for a fight. 
 
 The way most transactions are executed (asynchronously), you have very little control of what happens if they fail or how to handle multiple transitions committed concurrently.
 
