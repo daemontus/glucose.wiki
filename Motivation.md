@@ -14,7 +14,7 @@ The way Fragments are designed introduces too many uncertainties, especially whe
  - Context or fragment leaks?
  - ...
 
-If you combine this with FragmentTransactions, Child Fragments and overall ambiguity of the documentation in terms of when/how are things executed, you can get lost very fast. (Oh, and in case you get too comfortable, the semantics might change between versions.)
+If you combine this with FragmentTransactions, Child Fragments and overall ambiguity of the documentation in terms of when/how are things executed, you can get lost very fast [[What's gonna happen?](https://youtu.be/h-ASwmzaf-k?t=30s)]. (Oh, and in case you get too comfortable, the semantics might change between versions.)
 
 We need a full lifecycle, state and configuration handling to implement quality apps. However, Fragments mix these with other subsystems and specific features in an unpredictable and confusing way.
 
