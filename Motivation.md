@@ -14,13 +14,13 @@ The way Fragments are designed introduces too many uncertainties, especially whe
  - Context or fragment leaks?
  - ...
 
-If you combine this with FragmentTransactions, Child Fragments and overall ambiguity of the documentation in terms of when/how are things executed, you can get lost very fast. (Oh, and in case you get too comfortable, the semantics might change slightly between versions.)
+If you combine this with FragmentTransactions, Child Fragments and overall ambiguity of the documentation in terms of when/how are things executed, you can get lost very fast. (Oh, and in case you get too comfortable, the semantics might change between versions.)
 
 We need a full lifecycle, state and configuration handling to implement quality apps. However, Fragments mix these with other subsystems and specific features in an unpredictable and confusing way.
 
 ### Fragment transactions are too restrictive and vague at the same time
 
-With material design, Google set the bar for beautiful and functional animations. In order to actually implement these animations, it had to introduce several extensions to the existing animation API (mainly shared views). However, even considering these additions, the whole Fragment transaction and animation mechanism feels restrictive and poorly documented, especially with respect to the rest of the lifecycle.
+With material design, Google set the bar for beautiful and functional animations. In order to actually implement these animations, they had to introduce several additions to the existing animation API (mainly shared views). However, even considering these additions, the whole Fragment transaction and animation mechanism feels restrictive and poorly documented, especially with respect to the rest of the lifecycle.
 
 Moreover, the way most transactions are executed (asynchronously), you have very little control over what happens if they fail or how to handle multiple transitions committed concurrently (Want to confuse a poorly written app? Try double clicking.).
 
@@ -34,7 +34,7 @@ This creates a situation in which Fragments often rely on being attached to a sp
 
 ### Support library is getting gigantic and a little useless
 
-The Android Support Library is huge. Even though most of the new features are added as separate modules, you are still looking at a 20-30k methods that will end up in your APK no matter what. Even if you are developing for the latest and greatest Androids. Even if all you need is the RecyclerView. Of course a lot of it will be later cleaned by ProGuard. But it still clogs the project and build pipeline with unnecessary code, dependencies and overall complexity.
+The Android Support Library is huge. Even though most of the new features are added as separate modules, you are still looking at a 20-30k methods that will end up in your APK no matter what. Even if you are developing for the latest and greatest of Androids. Even if all you need is the RecyclerView. Of course a lot of it will be later cleaned by ProGuard. But it still clogs the project and build pipeline with unnecessary code, dependencies and overall complexity.
 
 Not using Dialogs? Don't include them. Don't need fragments? Don't include them. Running only on Android 5? Why bother with code designed for Gingerbread?
 
@@ -46,7 +46,7 @@ When changing configuration of an app (mostly screen rotation), Android defensiv
 
 Let's face it, most apps have maybe three or four screens that are being recreated constantly as you go from master to detail, more detail, back to master and then again to detail. Sometimes, recreating the Fragments is necessary, because the layouts are highly dynamic. But most of the content consumed on mobile devices is stil rather static (at least with regards to layout hierarchies).
 
-In order to reuse those constantly recreated fragments, you have to make sure they are properly created, attached, detached, reinitialised, reattached... In combination with FragmentTransactions, overall not a great experience.
+In order to reuse those constantly recreated fragments, you have to make sure they are properly created, attached, detached, cached, reinitialised, reattached... In combination with FragmentTransactions, overall not a great experience.
 
 ### RxLifecycle is asynchronous
 
@@ -59,14 +59,14 @@ Every library has its pros and cons. If you are happy with the one you are using
 ### Poor compatibility with existing code
 Many people have argued that even the lifecycle of an Activity is a bit too much and maybe we are better off just dropping a few steps. That is a valid argument. Sadly, it's not an argument that was raised when Android was created. This means most of the really complicated components still need the full lifecycle to work properly.
 
-Another problem is that rewriting your app to work with existing frameworks usually requires you to rebuild the app from the ground up. That is something you can't often afford to do in a single step [[2](http://classicprogrammerpaintings.com/post/143434782830/the-allure-of-a-full-rewriteviktor-oliva-oil-on)]. A good Fragment replacement should therefore be able to cooperate with legacy parts of an app.
+Another problem is that rewriting your app to work with existing frameworks usually requires you to rebuild the app from the ground up. That is something you can't often afford to do in a single step [[2](http://classicprogrammerpaintings.com/post/143434782830/the-allure-of-a-full-rewriteviktor-oliva-oil-on)]. A good Fragment replacement should therefore be able to cooperate with legacy parts of the app.
 
 ### Fixation on a specific MV\* paradigm
 This is not a con as much as philosophical problem. Android Activities and Fragments were never designed to fit into some MV\* paradigm. Instead, they provide enough flexibility to support any of these paradigms. Existing MV\* frameworks therefore can't really serve as a Fragment replacements, since the Fragment is not a Controller (Or a ViewModel, Presenter, ...). Fragment is just a piece of infrastructure that supports MV\* best way it can.
 
 ### Too broad focus
-Sometimes a framework is too much and all you need is a library. It's great to have a comprehensive solution for UI components, caching, cold storage, navigation, networking, etc. However, such frameworks often have a huge entry and exit costs in terms of time and knowledge. A good library should be light with a tight focus on one functionality. As Google marketing department reminds us a little too often: "Be different, not the same."
+Sometimes a framework is too much and all you need is a library. It's great to have a comprehensive solution for UI components, caching, cold storage, navigation, networking, etc. However, such frameworks often have a huge entry and exit costs in terms of time and knowledge. A good library should be light with a tight focus on one functionality.
 
 ## What now?
 
-Now you can have a look at Glucose [Design](https://github.com/daemontus/glucose/wiki/Design) page, to see how are these problems solved.
+Now you can have a look at Glucose [Design](https://github.com/daemontus/glucose/wiki/Design) page, to see how these problems are solved.
