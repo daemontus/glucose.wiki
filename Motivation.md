@@ -64,7 +64,7 @@ Another problem is that rewriting your app to work with existing frameworks usua
 ### Fixation on a specific MV\* paradigm
 This is not a con as much as philosophical problem. Android Activities and Fragments were never designed to fit into some MV\* paradigm. Instead, they provide enough flexibility to support any of these paradigms. Existing MV\* frameworks therefore can't really serve as a Fragment replacements, since the Fragment is not a Controller (Or a ViewModel, Presenter, ...). Fragment is just a piece of infrastructure that supports MV\* best way it can.
 
-### Too broad focus
+### Too broad/bloated focus
 Sometimes a framework is too much and all you need is a library. It's great to have a comprehensive solution for UI components, caching, cold storage, navigation, networking, etc. However, such frameworks often have a huge entry and exit costs in terms of time and knowledge. A good library should be light with a tight focus on one functionality.
 
 ## What now?
