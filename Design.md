@@ -4,7 +4,7 @@ This document explains the high-level design of Glucose (for more detailed info 
 
 The key component of Glucose is the **Presenter**. Each Presenter manages a certain part of UI via an associated View hierarchy. As opposed to a Fragment, Presenter is **connected to it's View and Context at all times** (that is, until destroyed) - similar to a ViewHolder. 
 
-Each Presenter also has **Arguments**. Arguments can be mutable and are represented by one **Bundle of state variables** (Fragments have an internal state, arguments Bundle and saved state Bundle - much more state info to be worried about). Presenter and Arguments should be separable - meaning that a specific Presenter instance can be attached to several state bundles during it's lifecycle (of course, only to one at a time). This mechanism ensures that Presenters can be cached and reused as often as needed (unless specified otherwise). 
+Each Presenter also has **Arguments**. Arguments can be mutable and are represented by one **Bundle of state variables** (Fragments have an internal state, arguments Bundle and saved state Bundle - much more state info to be worried about). Presenter and Arguments are be separable - meaning that a specific Presenter instance can be attached to several state bundles during it's lifecycle (of course, only to one at a time). This mechanism ensures that Presenters can be cached and reused as often as needed (unless specified otherwise). 
 
 Presenters are organized into a tree structure using **PresenterGroups**. Similar to ViewGroups, PresenterGroups are also full Presenters extended with the ability to host child Presenters. Each such tree is planted in a **PresenterHost** (hosting all Presenters in the tree). The host is usually an Acitivty or a Fragment.
 
@@ -12,7 +12,9 @@ Finally, every Presenter also implements a **LifecycleHost** and **ActionHost**.
 
 #### Presenter Lifecycle
 
-Presenter is always in one of these states: **Destroyed, Alive, Attached, Started or Resumed**. The states are ordered, so you can use constructs such as `presenter.state > ATTACHED` (presenter is at least started). State transitions are allowed only between adjacent states and once Presenter becomes Destroyed, it can't be "resurrected". 
+Presenter is always in one of these states: **Destroyed, Alive, Attached, Started or Resumed**. The states are ordered, so you can use constructs such as `presenter.state > ATTACHED` (presenter is at least started). State transitions are allowed only between adjacent states and once Presenter becomes Destroyed, it can't be "resurrected". For more info, see this lifecycle diagram:
+
+![Lifecycle](https://github.com/daemontus/glucose/blob/master/static/lifecycle.jpg)
 
 ##### Attaching new Presenters
 
